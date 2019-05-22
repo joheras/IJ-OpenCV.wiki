@@ -1,5 +1,5 @@
 # Documentation
-Most (if not all) OpenCV functions are available for Java (and associated scripting languages). Refer to the [API](http://bytedeco.org/javacpp-presets/opencv/apidocs/) for the details.  
+Most (if not all) OpenCV functions are available for Java (and associated scripting languages). Refer to the [API](https://jar-download.com/artifacts/org.bytedeco.javacpp-presets/opencv/3.4.2-1.4.2/documentation) for the details.  
 
 __NB__: Make sure to use objects, functions from `org.bytedeco.javacpp` and not `org.opencv.core` which have different attributes and functions definitions which were not functional with IJ-OpenCV/Fiji.
 
