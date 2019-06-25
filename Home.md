@@ -1,7 +1,7 @@
 # Introduction
 IJ-OpenCV provides a set of converter functions between OpenCV and ImageJ objects (Images, ROI...).  
 This allows to easily apply OpenCV functions on images opened in Fiji, by first converting them to an OpenCV matrix.  
-Have a look at the [javadoc](https://joheras.github.io/IJ-OpenCV/)of IJ-OpenCV for the list of classes.
+Have a look at the [javadoc](https://joheras.github.io/IJ-OpenCV/) of IJ-OpenCV for the list of classes.
 
 # Documentation
 Most (if not all) OpenCV functions are available for Java (and associated scripting languages). 
