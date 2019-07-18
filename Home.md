@@ -25,7 +25,7 @@ The first thing to know about OpenCV is that most functions works with images as
 For this purpose, IJ-OpenCV provides some converters :
 ```python
 # Jython snippet for Image conversion between ImageJ and OpenCV (using Fiji script interpreter)
-#@ ImagePlus ImP 
+#@ ImagePlus imp 
 from ijopencv.ij      import ImagePlusMatConverter as imp2mat
 from ijopencv.opencv  import MatImagePlusConverter as mat2ip
 from ij               import ImagePlus
