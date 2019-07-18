@@ -26,17 +26,15 @@ For this purpose, IJ-OpenCV provides some converters :
 ```python
 # Jython snippet for Image conversion between ImageJ and OpenCV (using Fiji script interpreter)
 #@ ImagePlus ImP 
-from ijopencv.ij      import ImagePlusMatConverter
-from ijopencv.opencv  import MatImagePlusConverter
+from ijopencv.ij      import ImagePlusMatConverter as imp2mat
+from ijopencv.opencv  import MatImagePlusConverter as mat2ip
 from ij               import ImagePlus
 
 # Convert ImagePlus (actually the contained ImageProcessor) to Matrix object
-imp2mat = ImagePlusMatConverter()
 ImMat = imp2mat.toMat(imp.getProcessor())
 print ImMat
 
 # Convert Matrix object to ImageProcessor
-mat2ip = MatImagePlusConverter()
 NewIP  = mat2ip.toImageProcessor(ImMat)
 NewImp = ImagePlus("Matrix converted back to ImagePlus", NewIP)
 print NewImP
