@@ -1,11 +1,11 @@
 # Introduction
 IJ-OpenCV provides a set of converter functions between OpenCV and ImageJ objects (Images, ROI...).  
 This allows to easily apply OpenCV functions on images opened in Fiji, by first converting them to an OpenCV matrix.  
-Have a look at the [javadoc](https://joheras.github.io/IJ-OpenCV/) of IJ-OpenCV for the list of classes.
 
 # Documentation
-Most (if not all) OpenCV functions are available for Java (and associated scripting languages). 
-Refer to the [OpenCV API](https://jar-download.com/artifacts/org.bytedeco.javacpp-presets/opencv/3.4.2-1.4.2/documentation) for the details.
+Most (if not all) OpenCV functions are available for Java (and associated scripting languages).  
+Refer to the [OpenCV API](https://www.javadoc.io/doc/org.bytedeco.javacpp-presets/opencv/3.4.2-1.4.2/) for the details.  
+IJ-OpenCV also has a [API documentation](https://joheras.github.io/IJ-OpenCV/) that reference the different OpenCV<->ImageJ conversion classes.
 
 __NB__: Make sure to use objects, functions from `org.bytedeco.javacpp` and not `org.opencv.core` which have different attributes and functions definitions which were not functional with IJ-OpenCV/Fiji.
 
