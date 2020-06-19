@@ -58,15 +58,20 @@ One = Mat().ones(3,3,0).asMat()
 Zero = Mat().zeros(3,3,0).asMat()
 
 # Custom Matrices
-# 1D-Matrix can be initialize from a list
-# For 2D (or more) we have to concatenate 1D-Matrices
+# 1D-Matrix can be initialize from a list/array
+mat1= Mat([1,2,3,4,5,6]) # 1D matrix 
 
-Row1 = Mat([1,2,3,4,5]) # 1D matrix 
-Row2 = Mat([6,7,8,9,10])
+# For 2D matrix onw can reshape a 1D-matrix
+# see https://www.javadoc.io/static/org.bytedeco.javacpp-presets/opencv/3.4.2-1.4.2/org/bytedeco/javacpp/opencv_core.Mat.html#reshape-int-int-
+mat2  = Mat([6,7,8,9,10,11])
+nrows = 2
+mat2D = D.reshape(0, nrows) # the 1st 0 is to state that we keep the same number of channel
+print CvMat(mat2D)
 
-TwoColumn = Mat()              # initialise output
-vconcat(Col1, Col2, TwoColumn) # output stored in TwoColumn
-print CvMat(TwoColumn)
+# You can also append rows together to a 2D matrix, but that's less straightforward
+mat2Dbis = Mat()              # initialise output
+vconcat(Col1, Col2, mat2Dbis) # output stored in mat2Dbis
+print CvMat(mat2Dbis)
 ```
 Again use the `org.bytedeco.javacpp.opencv_core.Mat` and not the `org.opencv.core.Mat`. 
 
