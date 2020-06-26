@@ -117,3 +117,37 @@ Out = Mat()
 subtract(A,B,Out)
 print CvMat(Out)
 ```
+
+# Pointers
+Sometimes some function signature expect some subclass of `Pointer` (`IntPointer`, `FloatPointer` from `org.bytedeco.javacpp`), which in the end can contains a single value or multiple values.  
+Usually you pass an uninitialized Pointer to the function, and the function will take care of allocating the right capacity to the Pointer.   
+If you know that the Pointer will hold a given number of values you can also specify the capacity.  
+
+Note that as indicated in the API doc, you always recover values using the `get` method, while the `put` method is used to populate a Pointer.  
+
+Let's take an example of a [IntPointer](http://bytedeco.org/javacpp/apidocs/org/bytedeco/javacpp/IntPointer.html#IntPointer--) that is holding an array of values, with the following dummy jython example (try it in the Fiji script editor).  
+
+```python
+from org.bytedeco.javacpp 	import opencv_objdetect, IntPointer, DoublePointer
+from array import array, zeros
+
+someValues         = IntPointer()  # create a uninitialized pointer, since we dont know how many element the function1 will return
+singleValuePointer = IntPointer(1)  # this is a pointer, initialised with a capacity of 1, ie if you know that it will contain only a single integer
+function1(someValues)               # imagine this as an opencv function, which will populate the IntPointer
+
+# Recover the values from the IntPointer
+
+# - either by index
+value_i = someValues.get(i)
+
+# - or writing the full pointer to an array of the identical size of the Pointer
+nValues = someValues.capacity()        # number of elements in the pointer
+arrayFromPointer = zeros("i", nValues) # make an empty integer array of the right size, used to dumped the values from the pointer
+someValues.get(arrayFromPointer)       # dump the pointer to the array
+print arrayFromPointer
+
+```
+
+Small notes about jython here, we usually use python list objects directly as equivalent of java arrays. However, lists are converted to read-only arrays when passed to functions so the function can't modify it.  
+Besides here, the `get` method really expects an integer array and will complain if it is passed a list.  
+Therefore we use the `zeros` object from the `array` module to create an empty integer java array of the same capacity than the pointer.   
