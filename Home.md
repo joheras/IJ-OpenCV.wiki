@@ -153,9 +153,14 @@ print arrayFromPointer
 ## Putting some values in an existing Pointer
 myPointer = IntPointer(3) # can hold 3 integers
 myPointer.put([1,2,3])    # fill the pointer with the value from the array
-myPointer.put(1,2,3)      # this works too like the previous signature 
-myPointer.put(5)          # this will assign the value 5 to the first index
+myPointer.put(1,2,3)      # this works too like the previous signature, at least in jython
+myPointer.put(5)          # this will assign the value 5 to the item at first index
 
+# Assigning a value at a particular index should be possible
+# however at least in jython, it does not work as expected
+index = 2
+value = 18
+myPointer.put(index, value) # not working as expected, the values are completely disordered
 ```
 
 Small notes about jython here, we usually use python list objects directly as equivalent of java arrays. However, lists are converted to read-only arrays when passed to functions so the function can't modify it.  
