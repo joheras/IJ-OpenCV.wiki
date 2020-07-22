@@ -128,14 +128,18 @@ Note that as indicated in the API doc, you always recover values using the `get`
 Let's take an example of a [IntPointer](http://bytedeco.org/javacpp/apidocs/org/bytedeco/javacpp/IntPointer.html#IntPointer--) that is holding an array of values, with the following dummy jython example (try it in the Fiji script editor).  
 
 ```python
-from org.bytedeco.javacpp 	import opencv_objdetect, IntPointer, DoublePointer
+from org.bytedeco.javacpp 	import IntPointer, DoublePointer
 from array import array, zeros
 
-someValues         = IntPointer()  # create a uninitialized pointer, since we dont know how many element the function1 will return
-singleValuePointer = IntPointer(1)  # this is a pointer, initialised with a capacity of 1, ie if you know that it will contain only a single integer
-function1(someValues)               # imagine this as an opencv function, which will populate the IntPointer
+## Creating some Pointers
+# There are different constructors for pointers
+someValues = IntPointer()  # create a uninitialized pointer, since we dont know how many element the function1 will return
+function1(someValues)      # imagine this as an opencv function, which will populate the IntPointer
 
-# Recover the values from the IntPointer
+singleValuePointer = IntPointer(1)       # this is a pointer, initialised with a capacity of 1: it will contain only a single integer
+pointerFromArray   = IntPointer([1,2,3]) # initialized with an array
+
+## Recover the values from the IntPointer
 
 # - either by index
 value_i = someValues.get(i)
@@ -145,6 +149,12 @@ nValues = someValues.capacity()        # number of elements in the pointer
 arrayFromPointer = zeros("i", nValues) # make an empty integer array of the right size, used to dumped the values from the pointer
 someValues.get(arrayFromPointer)       # dump the pointer to the array
 print arrayFromPointer
+
+## Putting some values in an existing Pointer
+myPointer = IntPointer(3) # can hold 3 integers
+myPointer.put([1,2,3])    # fill the pointer with the value from the array
+myPointer.put(1,2,3)      # this works too like the previous signature 
+myPointer.put(5)          # this will assign the value 5 to the first index
 
 ```
 
