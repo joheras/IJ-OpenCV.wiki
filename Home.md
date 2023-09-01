@@ -70,7 +70,7 @@ Zero = Mat().zeros(3,3,0).asMat()
 # By default, the created matrix is a "row" matrix
 # it can be converted to a column using t()
 mat1 = Mat([1,2,3,4,5,6]) # 1D matrix as row
-col1 = mat1.t() # as column
+col1 = mat1.t().asMat() # as column
 ```
 
 Note : Sometimes converting the Mat to a CvMat seems to impact the original Mat : passing the original Mat to an opencv function, would make Fiji crash.  
