@@ -42,14 +42,22 @@ print NewImP
 
 Such kind of converter is also available for PointRoi to opencv keypoints...
 
-## Typical matrices
+## Creation and inspection  
+There are different ways to create matrices, although most of the time you would just get one by converting from an ImagePlus.  
+By printing a Mat object, you will get information about the dimensions of the matrix (width, height, channels).  
+
+To view the matrices values, the simplest is to convert the `Mat` object to a `CvMat` object and print that `CvMat`.  
+Be careful with priting large matrices, that can take some time.  
+For multi-channel matrices, each matrix element is a tuple of the channel values.  
+
 ```python
 from org.bytedeco.javacpp.opencv_core	import Mat, CvMat, vconcat
 
-# Identity Matrix of size (3x3) and type 8-bit
-Id = Mat().eye(3,3,0).asMat()
-print Id
-print CvMat(Id) # handy to visualise the matrix
+# Create an identity Matrix of size (3x3) and type 8-bit
+id = Mat().eye(3,3,0).asMat()
+print id
+idCvMat = CvMat(id) # Convert the Mat to a CvMat 
+print idCvMat       # View the matrix values - time-consuming with large matrices !!
 
 # Matrix of ones (3x3) 
 One = Mat().ones(3,3,0).asMat()
@@ -59,20 +67,74 @@ Zero = Mat().zeros(3,3,0).asMat()
 
 # Custom Matrices
 # 1D-Matrix can be initialize from a list/array
-mat1= Mat([1,2,3,4,5,6]) # 1D matrix 
+# By default, the created matrix is a "row" matrix
+# it can be converted to a column using t()
+mat1 = Mat([1,2,3,4,5,6]) # 1D matrix as row
+col1 = mat1.t() # as column
+```
 
-# For 2D matrix onw can reshape a 1D-matrix
+Note : Sometimes converting the Mat to a CvMat seems to impact the original Mat : passing the original Mat to an opencv function, would make Fiji crash.  
+If you observe this, you can make a copy of the Mat before converting it to a CvMat, using the Mat copy constructor (shallow-copy) or using the `clone()` function on the Mat object (deep copy, duplicating independant values).   
+
+```python
+# Convert to CvMat a copy of Id, to avoid further issues when passing Id to some opencv functions
+# Note the copy is linked to the original matrix, i.e changing the copy would change the original one
+# Use clone for a unlinked (so called deep) copy
+copied = CvMat(Mat(id)) # Mat(id) will make a (shallow) copy of the id matrix, seems enough to fix the issue
+```
+
+The CvMat object offers also a convenient `get(i,j)` function to recover individual values.   
+```python
+from org.bytedeco.javacpp.opencv_core	import Mat, CvMat
+
+# Create an identity Matrix of size (3x3) and type 8-bit
+id = Mat().eye(3,3,0).asMat()
+
+# Access matrix values via the CvMat object (complicated with the original Mat object)
+# Note it uses i,j i.e row/column indexes, so inverted compared to the (x,y) coordinates in ImageJ (i.e i=y, j=x) 
+i = 1 # row 1
+j = 1 # column 1
+idCvMat = CvMat(id)
+print idCvMat.get(i, j) # should be 1 on the diagonal
+```
+
+
+## Operations
+Matrices can be reshaped, splitted and combine.  
+Remember though that usually the values are not copied, i.e changing the original matrix will impact the transformed matrix too, unless you used `clone()`.
+
+```python
+from org.bytedeco.javacpp.opencv_core	import Mat, CvMat, vconcat
+
+# For 2D matrix one can reshape a 1D-matrix
 # see https://www.javadoc.io/static/org.bytedeco.javacpp-presets/opencv/3.4.2-1.4.2/org/bytedeco/javacpp/opencv_core.Mat.html#reshape-int-int-
-mat2  = Mat([6,7,8,9,10,11])
+mat  = Mat([6,7,8,9,10,11]) # create a 1D Mat
 nrows = 2
-mat2D = D.reshape(0, nrows) # the 1st 0 is to state that we keep the same number of channel
+mat2D = mat.reshape(0, nrows) # reshape 1D to 2D Mat with 2 rows, the 1st argument (0) is to state that we keep the same number of channels
 print CvMat(mat2D)
 
-# You can also append rows together to a 2D matrix, but that's less straightforward
-mat2Dbis = Mat()              # initialise output
-vconcat(Col1, Col2, mat2Dbis) # output stored in mat2Dbis
+# You can also append rows together to a 2D matrix using vconcat
+row1 = Mat([1,2,3])
+row2 = Mat([4,5,6])
+mat2Dbis = Mat()          # initialise output
+vconcat(row1, row2, mat2Dbis) # output stored in mat2Dbis
+print mat2Dbis
 print CvMat(mat2Dbis)
+
+# One can also concatenate columns using hconcat
+# For that we need to transpose the row matrix to column using t()
+col1 = row1.t().asMat() 
+col2 = row2.t().asMat()
+
+mat2Dbis = Mat()
+hconcat(col1, col2, mat2Dbis) # overwrite mat2Dbis
+print mat2Dbis
+print CvMat(mat2Dbis)
+
+# Matrices can have multiple channels
+# Use split to get individual matrices for each channel
 ```
+
 Again use the `org.bytedeco.javacpp.opencv_core.Mat` and not the `org.opencv.core.Mat`. 
 
 # Scalar
